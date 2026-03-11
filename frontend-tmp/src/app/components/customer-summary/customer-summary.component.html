@@ -1,0 +1,48 @@
+@if (isLoading) {
+  <div id="loading">Cargando...</div>
+}
+
+@if (hasError) {
+  <div id="error" class="error-container">
+    <p>⚠️ Error al cargar los clientes.</p>
+    <small>{{ errorMessage }}</small>
+    <br>
+    <button (click)="loadData()">Reintentar conexión</button>
+  </div>
+}
+
+@if (!isLoading && !hasError) {
+  <div class="summary">
+    <p>Pendientes: <span id="count-pending">{{ countPending }}</span></p>
+    <p>Aprobados: <span id="count-accepted">{{ countAccepted }}</span></p>
+    <p>Rechazados: <span id="count-rejected">{{ countRejected }}</span></p>
+  </div>
+
+  <select (change)="onStatusChange($event)">
+    <option value="ALL">Todos</option>
+    <option value="PENDING">Pendientes</option>
+    <option value="ACCEPTED">Aprobados</option>
+    <option value="REJECTED">Rechazados</option>
+  </select>
+
+  @if (selectedStatus !== 'ALL') {
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of filteredCustomers; track customer.id) {
+          <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.last_name }}</td>
+            <td>{{ customer.email }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}
